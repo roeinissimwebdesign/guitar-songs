@@ -3,6 +3,7 @@ import type { Song } from '../lib/types'
 import { deleteSong, saveSong } from '../lib/store'
 import { Field, GhostButton, IconButton, PrimaryButton } from './ui'
 import { Close } from './icons'
+import { ChordFinder } from './ChordFinder'
 
 export function SongEditor({ song, onClose }: { song: Song; onClose: () => void }) {
   const [draft, setDraft] = useState<Song>(song)
@@ -30,6 +31,12 @@ export function SongEditor({ song, onClose }: { song: Song; onClose: () => void 
           <Field label="סולם" value={draft.song_key} onChange={(song_key) => set({ song_key })} placeholder="Am" />
           <Field label="קצב" value={draft.strumming} onChange={(strumming) => set({ strumming })} placeholder="בלדה" />
         </div>
+
+        <ChordFinder
+          title={draft.title}
+          artist={draft.artist}
+          onPick={({ chords, capo }) => set({ chords, capo: capo || draft.capo })}
+        />
 
         <Field
           label="אקורדים ומילים"

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Song } from '../lib/types'
-import { markPlayed, toggleFavorite } from '../lib/store'
+import { markPlayed, saveSong, toggleFavorite } from '../lib/store'
+import { ChordFinder } from './ChordFinder'
 import { parseChordSheet, transposeLine } from '../lib/chords'
 import { isHebrew } from '../lib/text'
 import { Bidi, IconButton } from './ui'
@@ -160,14 +161,17 @@ export function PlayView({
             <Bidi className="text-4xl font-bold text-cream">{song.title}</Bidi>
             {song.artist && <Bidi className="text-base text-muted">{song.artist}</Bidi>}
             <p className="max-w-xs text-sm leading-relaxed text-muted/80">
-              לשיר הזה עוד לא שמורים אקורדים. אם תרצה אותם על המסך בזמן נגינה, אפשר להוסיף אותם בעריכה.
+              לשיר הזה עוד לא שמורים אקורדים. אפשר למצוא אותם באינטרנט, או לכתוב אותם בעריכה.
             </p>
-            <button
-              type="button"
-              onClick={onEdit}
-              className="rounded-full border border-line/70 bg-ink-2 px-5 py-2.5 text-sm text-cream/85"
-            >
-              הוספת אקורדים
+            <div className="w-full max-w-sm">
+              <ChordFinder
+                title={song.title}
+                artist={song.artist}
+                onPick={({ chords, capo }) => saveSong({ ...song, chords, capo: capo || song.capo })}
+              />
+            </div>
+            <button type="button" onClick={onEdit} className="text-sm text-muted underline underline-offset-4">
+              כתיבה ידנית
             </button>
           </div>
         )}
