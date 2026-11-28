@@ -3,6 +3,7 @@ import { init, useStore } from './lib/store'
 import { emptySong } from './lib/types'
 import type { Song, SongSet } from './lib/types'
 import { SurpriseView } from './components/SurpriseView'
+import { SuggestView } from './components/SuggestView'
 import { ListView } from './components/ListView'
 import { SetsView } from './components/SetsView'
 import { PlayView } from './components/PlayView'
@@ -11,14 +12,15 @@ import { ImportView } from './components/ImportView'
 import { SettingsView } from './components/SettingsView'
 import { QuickAddButton, QuickAddSheet } from './components/QuickAdd'
 import { IconButton } from './components/ui'
-import { Gear, Layers, ListIcon, Shuffle } from './components/icons'
+import { Gear, Layers, ListIcon, Shuffle, Sparkles } from './components/icons'
 
-type Tab = 'surprise' | 'list' | 'sets'
+type Tab = 'surprise' | 'list' | 'sets' | 'suggest'
 
 const TABS: { id: Tab; label: string; Icon: (props: { className?: string }) => React.ReactElement }[] = [
   { id: 'surprise', label: 'הפתע', Icon: Shuffle },
   { id: 'list', label: 'השירים', Icon: ListIcon },
   { id: 'sets', label: 'סטים', Icon: Layers },
+  { id: 'suggest', label: 'הצעות', Icon: Sparkles },
 ]
 
 /** When playing a set we remember where we are, so prev/next walk the set. */
@@ -101,6 +103,7 @@ export default function App() {
           />
         )}
         {tab === 'sets' && <SetsView songs={songs} sets={sets} onPlaySet={playSet} />}
+        {tab === 'suggest' && <SuggestView songs={songs} />}
       </main>
 
       <nav className="safe-bottom z-30 flex shrink-0 items-stretch border-t border-line/40 bg-ink/95 backdrop-blur">
